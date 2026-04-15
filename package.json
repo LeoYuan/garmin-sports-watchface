@@ -1,0 +1,33 @@
+{
+  "name": "palette",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "test": "node --test --import tsx",
+    "test:e2e": "sh -c 'npm run build && PORT=3012 npm run start > /tmp/palette-e2e.log 2>&1 & E2E_PID=$!; sleep 3; npx playwright test --config=playwright.config.ts; STATUS=$?; kill $E2E_PID 2>/dev/null || true; exit $STATUS'",
+    "test:e2e:local": "playwright test --config=playwright.local.config.ts"
+  },
+  "dependencies": {
+    "antd": "^5.27.0",
+    "echarts": "^5.6.0",
+    "echarts-for-react": "^3.0.2",
+    "next": "^15.2.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-grid-layout": "^1.5.0",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.13.10",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@types/react-grid-layout": "^1.3.5",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}
